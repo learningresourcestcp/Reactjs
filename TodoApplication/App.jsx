@@ -43,6 +43,8 @@ function App() {
 
   const [list, setList] = useState(todos ? todos : []);
 
+  const [updateTodo, setUpdateTodo] = useState(null);
+
   useEffect(() => {
     // console.log("list updated");
 
@@ -59,7 +61,23 @@ function App() {
       return console.log("please inter something value");
     }
 
-    setList([...list, name]);
+    if (updateTodo === null) {
+
+      setList([...list, name]);
+
+    } else {
+      let todosCopy = [...list];
+
+      // console.log("update the todo", todosCopy[ind]);
+      todosCopy[updateTodo] = name;
+      // todoCopy[4]= "Update Done!!"
+
+      setList(todosCopy);
+
+      setUpdateTodo(null);
+
+    }
+
     // console.log("Input data getted");
     // console.log(name);
 
@@ -84,7 +102,8 @@ function App() {
     // console.log("update the todo", list[ind]);
     console.log("update the todo", todosCopy[ind]);
     // list[ind]="testing upadte"
-    todosCopy[ind] = "testing todos";
+    // todosCopy[ind] = "testing todos";
+    todosCopy[ind] = name;
 
     console.log(todosCopy);
 
@@ -142,7 +161,9 @@ function App() {
                   <span
                     onClick={() => {
                       setName(todo);
-                      handleUpdate(index);
+                      // handleUpdate(index);
+                      setUpdateTodo(index); // create a state named todoIndex
+                      // console.log("update todo from this index==>",updateTodo);
                     }}
                   >
                     ✒
